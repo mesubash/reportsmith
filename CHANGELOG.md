@@ -4,6 +4,9 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Added
+- Ticket filter: `items: untracked` reports only work no ticket tracker shows (incidents, deploys, server work, reviews, support); `ticketed` the opposite. Also from the request: "only work outside tickets".
+
 ## [0.2.1] - 2026-11-19
 
 ### Fixed

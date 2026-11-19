@@ -45,6 +45,7 @@ reports:                     # per kind: audience, format, length, output, publi
     length: short
   daily:
     audience: self
+    items: all               # all | untracked (work no ticket shows) | ticketed
   weekly:
     audience: manager
   monthly:

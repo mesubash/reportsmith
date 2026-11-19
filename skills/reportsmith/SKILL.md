@@ -36,6 +36,7 @@ From the user's words first, then `reports.<kind>` in config, then these default
 | audience | `team` (`manager`, `team`, `public`, `self`) |
 | format | `markdown` (`slack`, `email`, `plain`) |
 | length | `medium` (`short` ≈ 5 items, `medium` ≈ 15, `long` no cap) |
+| items | `all` (`untracked`, `ticketed`); see "Ticket filter" |
 
 Default period per kind: standup = last working day and today · daily = today · weekly = current week · monthly = current month · changelog and release-notes = last tag to HEAD.
 
@@ -74,6 +75,15 @@ scope:
 ```
 
 Only repos and agent sessions under `include`, and not under `exclude`, count. This keeps work, side projects and clients in separate reports.
+
+### Ticket filter
+
+For teams whose tracker already shows ticket work. Set by `reports.<kind>.items`, or by the user's words ("only work outside tickets", "just the ticket work").
+
+- `untracked`: keep only work a ticket tracker would not show. Drop an item when its work is a ticket's implementation (commits, PRs or sessions citing that ticket) or a change made in the tracker itself (ticket created, commented, assigned, moved). Keep incidents, deploys, server and database work, reviews and audits that left no ticket, support, communication and research. A ticket ID may appear as context ("the double charge behind HGNCTG-473"), but the item must be work the ticket does not record.
+- `ticketed`: the opposite; only ticket work.
+- Decisions, blockers and next steps follow the same filter.
+- Say which filter applied in the header ("Outside tickets only").
 
 ## 3. Gather
 
