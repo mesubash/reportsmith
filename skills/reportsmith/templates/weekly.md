@@ -8,10 +8,11 @@
 <!-- Ticketed work, grouped by theme. Cite ticket IDs. -->
 
 ## Outside tickets
-<!-- Reviews, audits, DB changes, incidents, support, research -->
+<!-- Reviews, DB changes, incidents, support. Not lookups or checks. -->
 
 ## Decisions
 
 ## Blockers and risks
 
 ## Next week
+<!-- From the plan sources: carry-over, open tickets, open PRs, unfinished work. -->

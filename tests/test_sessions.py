@@ -41,7 +41,8 @@ assert s["files"] == {os.path.join(work, "pay.py")}
 assert s["answer"] == "Fixed and tested."
 out = S.render([dict(s, cwd=work)], [work])
 assert "abc123" not in out and "10.0.0.5" not in out, out   # redacted
-assert "pay.py" in out
+assert "pay.py" in out and "no edits" not in out
+assert "no edits" in S.render([dict(s, cwd=work, files=set())], [work])   # read-only session flagged
 
 codex = write("rollout-2026-11-19T10-00-00-01a1d364-a1a4-7c33-86d3-726fb31efd45.jsonl", [
     {"type": "session_meta", "timestamp": day, "payload": {"cwd": work}},
@@ -65,12 +66,15 @@ assert S.show_path(os.path.join(work, "src", "a.py"), [work]) == os.path.join("s
 assert S.show_path(os.path.join(work, "a", "b", "c", "d.py"), [work]) == os.path.join("a", "…", "d.py")
 assert S.show_path(os.path.expanduser("~/.claude/x/memory/m.md"), [work]) is None
 assert S.show_path("/opt/elsewhere/proj/f.py", [work]).startswith("outside:")
+assert not S.show_path("/tmp/scratch/wt784/src/a/Pay.java", [work]).startswith("outside:")   # scratch worktree
 print("ok paths")
 
 # Extra redaction patterns from config.
 S.REDACT.append((S.re.compile(r"acme-internal-\w+"), "[redacted]"))
 assert S.redact("deployed to acme-internal-db7") == "deployed to [redacted]"
 print("ok redact")
+assert S.is_noise("ok") and S.is_noise("Okay!") and S.is_noise("This session is being continued from a previous conversation. x")
+assert not S.is_noise("set to todo")
 
 # opencode: SQLite session -> message -> part; subagent sessions skipped.
 import sqlite3

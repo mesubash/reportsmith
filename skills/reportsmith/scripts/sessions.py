@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sqlite3
+import tempfile
 from datetime import datetime, time, timezone
 
 MAX_PROMPTS = 12
@@ -63,9 +64,16 @@ def in_scope(cwd, include, exclude):
     return any(inside(r) for r in include) and not any(inside(r) for r in exclude)
 
 
+ACKS = {"ok", "okay", "k", "yes", "y", "no", "sure", "thanks", "thank you", "go", "go ahead",
+        "continue", "proceed", "do it", "done", "next", "yep", "nice", "great", "cool"}
+
+
 def is_noise(text):
-    # Harness-injected blocks (system reminders, env context, command wrappers).
-    return not text.strip() or text.lstrip().startswith("<")
+    # Harness-injected blocks, context-continuation summaries, and bare acknowledgements.
+    t = text.strip()
+    return (not t or t.startswith("<")
+            or t.startswith("This session is being continued from a previous conversation")
+            or t.lower().strip(" .!") in ACKS)
 
 
 def new_session(agent, sid):
@@ -213,13 +221,19 @@ AGENT_DIRS = tuple(os.path.realpath(os.path.expanduser(d)) + os.sep
                    for d in ("~/.claude", "~/.codex", "~/.config/opencode", "~/.local/share/opencode"))
 
 
+# Agents build scratch worktrees in temp dirs; edits there are the session's own work.
+TEMP_DIRS = tuple(os.path.realpath(d) + os.sep
+                  for d in {tempfile.gettempdir(), "/tmp", "/var/folders"})
+
+
 def short(parts):
     return os.sep.join(parts) if len(parts) <= 3 else os.sep.join([parts[0], "…", parts[-1]])
 
 
 def show_path(path, roots):
     """Path relative to the scope root it is in; None for agent-internal files;
-    'outside:' prefix when the session edited files outside the scope."""
+    'outside:' prefix when the session edited files outside the scope
+    (temp dirs excepted: scratch worktrees)."""
     if not path.startswith("/"):
         return path
     real = os.path.realpath(path)
@@ -229,6 +243,8 @@ def show_path(path, roots):
         root = os.path.realpath(root)
         if real.startswith(root + os.sep):
             return short(os.path.relpath(real, root).split(os.sep))
+    if real.startswith(TEMP_DIRS):
+        return short(real.split(os.sep)[-3:])
     return "outside:" + short(real.split(os.sep)[-3:])
 
 
@@ -237,15 +253,16 @@ def render(sessions, roots):
         return "_No agent sessions in scope for this period._\n"
     lines = []
     for s in sessions:
+        names = sorted(filter(None, (show_path(f, roots) for f in s["files"])))
         head = f"### {s['agent']} · {s['start']:%Y-%m-%d %H:%M}–{s['end']:%H:%M} · {s['cwd']}"
-        lines.append(head + (f" · “{s['title']}”" if s["title"] else ""))
+        head += f" · “{s['title']}”" if s["title"] else ""
+        lines.append(head + ("" if names else " · no edits"))
         prompts = s["prompts"]
         half = MAX_PROMPTS // 2
         shown = prompts if len(prompts) <= MAX_PROMPTS else prompts[:half] + [None] + prompts[-half:]
         for p in shown:
             lines.append(f"- … {len(prompts) - MAX_PROMPTS} more prompts" if p is None
                          else f"- ask: {redact(clip(p, PROMPT_CHARS))}")
-        names = sorted(filter(None, (show_path(f, roots) for f in s["files"])))
         if names:
             lines.append(f"- files edited ({len(names)}): {', '.join(names[:15])}")
         if s["answer"]:

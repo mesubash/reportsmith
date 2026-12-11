@@ -4,7 +4,16 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+### Changed
+- Default format is `text` (plain text that pastes anywhere); saved as `.txt`. `plain` still works.
+- Shorter items: one sentence each, ticket IDs only. Commit hashes, branches, PR numbers, file names, test counts and deploy details are left out unless asked for. No bold labels.
+- Lookups and housekeeping are no longer reported: reading an audit or doc, status and health checks, questions to the agent, chore and merge commits, branch syncs. The session digest marks sessions that edited nothing (`no edits`).
+- Sources used and left-out items are shown in the preview, not in the report header.
+- Reports are no longer saved by default. Save from the preview, set `output.save: true`, or set `reports.<kind>.output`.
+- Before gathering, an interactive run asks once for the options the request leaves open (kind and period, scope, audience and format, ticket filter), with defaults marked. `prefs.ask: never` turns this off.
+
 ### Added
+- Plan and carry-over: Today, Next and Next week are filled from the previous saved report, open tickets, open PRs, unfinished agent work and `next:` lines in notes. Items still open from earlier reports are marked "(carried over)".
 - Ticket filter: `items: untracked` reports only work no ticket tracker shows (incidents, deploys, server work, reviews, support); `ticketed` the opposite. Also from the request: "only work outside tickets".
 
 ## [0.2.1] - 2026-11-19

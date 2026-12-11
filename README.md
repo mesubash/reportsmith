@@ -132,8 +132,9 @@ Ask in plain words:
 | `monthly report for October, scope ~/clients/acme` | one client, rolled up by theme |
 | `changelog since v1.2` / `release notes for v2.0` | user-facing changes from the tag range |
 | `daily log, then post it to #eng` | publishes after you approve the preview |
+| `standup, save it` | also writes it to `~/.reportsmith/out` |
 
-Any period works: a day, a week, a month, a quarter, `last 10 days`, or `Nov 1 to Nov 15`.
+Any period works: a day, a week, a month, a quarter, `last 10 days`, or `Nov 1 to Nov 15`. Leave something out and it asks once, with the usual choice preselected.
 
 ## What it reads
 
@@ -141,7 +142,7 @@ Any period works: a day, a week, a month, a quarter, `last 10 days`, or `Nov 1 t
 scope: a folder, any period
 sources                         render                     publish
 ───────                         ──────                     ───────
-git (every repo in scope)  ─┐                          ┌─► file (default)
+git (every repo in scope)  ─┐                          ┌─► chat (default), file
 agent sessions in scope    ─┤                          ├─► any MCP tool: Slack, Notion,
   (Claude Code, Codex,      ├─► template + config  ─►  │    Plane, Google Drive, …
    opencode)                │    preview / confirm     │

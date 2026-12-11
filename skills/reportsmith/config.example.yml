@@ -9,6 +9,7 @@ prefs:
   name: ""                   # used in output patterns as {{name}}
   timezone: local            # or an IANA name, e.g. Europe/Berlin
   week_starts: monday        # monday | sunday
+  ask: missing               # missing = ask once for options the request leaves open | never
 
 scope:                       # which work counts; default = the current repo
   include: [.]               # e.g. [~/work]
@@ -41,8 +42,7 @@ style:
 reports:                     # per kind: audience, format, length, output, publish
   standup:
     audience: team
-    format: slack
-    length: short
+    length: short            # format defaults to text everywhere; slack | markdown | email per kind
   daily:
     audience: self
     items: all               # all | untracked (work no ticket shows) | ticketed
@@ -60,7 +60,8 @@ reports:                     # per kind: audience, format, length, output, publi
   #   publish: [wiki]
 
 output:
-  dir: ~/.reportsmith/out    # used when a kind has no output pattern
+  save: false                # true = save every report; otherwise only when asked or reports.<kind>.output is set
+  dir: ~/.reportsmith/out    # where saved reports go when a kind has no output pattern
 
 destinations: {}             # see publishing.md, e.g.
   # team-chat: { via: mcp, server: slack, action: send message, channel: "#standup" }
