@@ -73,6 +73,9 @@ print("ok paths")
 S.REDACT.append((S.re.compile(r"acme-internal-\w+"), "[redacted]"))
 assert S.redact("deployed to acme-internal-db7") == "deployed to [redacted]"
 print("ok redact")
+from datetime import date
+assert S.period_label(date(2026, 12, 11), date(2026, 12, 11)) == "2026-12-11 (Fri)"
+assert S.period_label(date(2026, 12, 7), date(2026, 12, 11)) == "2026-12-07 (Mon) to 2026-12-11 (Fri)"
 assert S.is_noise("ok") and S.is_noise("Okay!") and S.is_noise("This session is being continued from a previous conversation. x")
 assert not S.is_noise("set to todo")
 

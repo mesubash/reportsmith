@@ -271,6 +271,12 @@ def render(sessions, roots):
     return "\n".join(lines)
 
 
+def period_label(frm, to):
+    """Header label with weekdays from the calendar, never from memory."""
+    day = lambda d: f"{d:%Y-%m-%d} ({d:%a})"
+    return day(frm) if frm == to else f"{day(frm)} to {day(to)}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="frm", required=True, help="YYYY-MM-DD, local time")
@@ -287,6 +293,7 @@ def main():
     norm = lambda ps: [os.path.realpath(os.path.expanduser(p)) for p in ps]
     agents = [x for x in a.agents.split(",") if x in READERS]
     include = norm(a.include)
+    print(f"Period: {period_label(lo.date(), hi.date())}\n")
     print(render(collect(lo, hi, include, norm(a.exclude), agents), include))
 
 

@@ -4,6 +4,15 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-11
+
+### Fixed
+- Wrong weekday in the header: `sessions.py` now prints the period with weekdays from the calendar, and the header copies it.
+- Next lists deliverables only, never chores (commit, push, rerun) or ticket ranges. Blockers are one sentence.
+- `[project]` tags, environments, test-run figures, usernames, host names and commands are left out; access changes are described in general terms.
+- Filed tickets and routine steps (a backup before a migration, a deploy) count as housekeeping.
+- A final checklist before the preview: one sentence per item, no item in two sections.
+
 ## [0.3.0] - 2026-12-11
 
 ### Changed
@@ -63,7 +72,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 - Commits copied to several branches or worktrees are counted once.
 - Single-day reports include the whole day.
 
-[Unreleased]: https://github.com/mesubash/reportsmith/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/mesubash/reportsmith/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/mesubash/reportsmith/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/mesubash/reportsmith/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/mesubash/reportsmith/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mesubash/reportsmith/compare/v0.1.0...v0.2.0

@@ -100,6 +100,8 @@ For teams whose tracker already shows ticket work. Set by `reports.<kind>.items`
 
 Read every available source for the period and scope; `sources.md` says how. Skip a source that is missing or not configured without comment, and list the sources used in one line under the header.
 
+Run `sessions.py` even if agent sessions are off (`--agents none`): its first line, `Period: 2026-12-11 (Fri)`, is the header date.
+
 **Run each shell command as its own call:** one `git`, `python3`, `find` or `gh` command per call, with no `cd`, no `;`, `&&` or pipes chaining several commands, and no `VAR=value` prefix. Use `git -C <repo>` and absolute paths instead of changing directory. Permission allowlists such as `Bash(git:*)` match only single commands, so a chained call gets refused, and in unattended runs nobody is there to approve it.
 
 | Source | Gives |
@@ -118,7 +120,7 @@ Read every available source for the period and scope; `sources.md` says how. Ski
 A report lists work that changed something or that someone else received. Before drafting, drop:
 
 - **Checks and lookups:** reading an audit or a doc, checking status, logs, health or what is deployed, asking how something works, exploring code. A session marked `no edits` with no commit, PR, ticket change or message sent is a lookup.
-- **Housekeeping:** chore, lint, formatting, merge, version-bump and CI-only commits; branch syncs and cherry-picks of work already listed; tickets only created or moved.
+- **Housekeeping:** chore, lint, formatting, merge, version-bump and CI-only commits; branch syncs and cherry-picks of work already listed; tickets only created or moved, including tickets filed for bugs an audit found (the bugs go in Next when they are planned); routine steps of a listed item, such as a backup before a migration or the deploy itself.
 - **Agent chatter:** planning the agent did, questions asked of it, its own reviews of its output.
 
 Keep a check only when it found a real problem that is now fixed, or ended in a decision someone acted on; then report the result in one line, not the check. When in doubt, leave it out: a short report the user can extend beats a long one they must prune.
@@ -135,10 +137,12 @@ Rules:
 - **Outcomes over activity.** "Fixed login timeout for mobile users", not "changed auth.ts".
 - **One item per piece of work.** A session, its commits, its PR and its ticket are one item. Each item appears in one section only; a summary or highlights section names items in a few words and leaves the detail to the section that holds them.
 - **One sentence per item,** about 25 words at most: what is now true, and why it matters if that is not obvious. `long` or `self` audience may add a second sentence. No trail of how it shipped.
-- **References: ticket IDs only,** once per item, in parentheses at the end. Leave out commit hashes, branch names, PR numbers, file and class names, test counts, deploy times and health checks unless the user asks for them.
+- **References: ticket IDs only,** once per item, in parentheses at the end. Leave out `[project]` tags, commit hashes, branch names, PR numbers, file and class names, test counts and test-run figures, which environments it reached, deploy times and health checks unless the user asks for them.
+- **Access and security changes** (accounts, sudo, roles, keys, firewall): say what changed in general terms, "tightened who can settle insurer payments". No usernames, host or server names, or commands.
 - **Work outside tickets** (PR reviews, DB changes, incidents, support) goes in its own section when the template has one.
 - **Audience.** `manager`: outcomes, risks, decisions needed; no code or file names. `team`: plus useful technical detail. `public`: user-facing wording, no internal names. `self`: everything.
-- **Plan and Next** come from the plan sources in `sources.md` (open tickets, open PRs, unfinished work, notes, carry-over). Each line names one thing, with its ticket ID. Nothing found: drop the section.
+- **Plan and Next** come from the plan sources in `sources.md` (started tickets, open PRs, unfinished work, notes, carry-over). Each line is a deliverable for the next working day, with its ticket ID: "Fix Khalti return forgery (HGNCTG-795)". Not chores (commit, push, rerun a command, clean up, tidy docs) and not a ticket range: from "HGNCTG-792..799" name the one or two to start with. Nothing found: drop the section.
+- **Blockers** are one sentence: what is waiting, and on whom. No commands, steps or troubleshooting notes.
 - Drop empty sections. Convert to the requested format last (see "Formats").
 
 ### Formats
@@ -170,7 +174,16 @@ People read these reports, and wording that sounds machine-written makes them tr
 
 **No assistant residue.** No "I hope this helps", "Let me know if…" or "It's important to note", and no mention of AI unless the template asks for it.
 
-**Final check.** Reread the draft against the gathered sources. Delete any line that loses nothing when removed, any lookup or housekeeping item, any claim you can't trace to a source, and any sentence that breaks the rules above.
+**Final check.** Reread the draft against the gathered sources, and go through this list item by item:
+
+- The header date and weekday are the `Period:` line from `sessions.py` (or `date`), copied as is.
+- Every item is one sentence. Cut the second and third.
+- No item appears in two sections. A decision that repeats a Done item goes.
+- No `[tags]`, hashes, branches, environments, usernames, host names or commands.
+- Next has deliverables only, no chores.
+- Nothing is a lookup, a filed ticket or a routine step.
+
+Then delete any line that loses nothing when removed, any claim you can't trace to a source, and any sentence that breaks the rules above.
 
 ## 5. Preview
 
