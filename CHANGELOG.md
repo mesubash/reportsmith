@@ -4,6 +4,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-11
+
 ### Changed
 - Default format is `text` (plain text that pastes anywhere); saved as `.txt`. `plain` still works.
 - Shorter items: one sentence each, ticket IDs only. Commit hashes, branches, PR numbers, file names, test counts and deploy details are left out unless asked for. No bold labels.
@@ -61,7 +63,8 @@ All notable changes. Format: [Keep a Changelog](https://keepachangelog.com/en/1.
 - Commits copied to several branches or worktrees are counted once.
 - Single-day reports include the whole day.
 
-[Unreleased]: https://github.com/mesubash/reportsmith/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/mesubash/reportsmith/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mesubash/reportsmith/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/mesubash/reportsmith/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mesubash/reportsmith/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mesubash/reportsmith/releases/tag/v0.1.0
